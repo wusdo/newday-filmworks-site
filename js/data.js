@@ -39,6 +39,34 @@ const CLIENTS = [
   { name: "Kaytur", logo: "" }
 ];
 
+/* ------------------------------------------------------------------
+   NEWDAY ORIGINALS: kendi işleriniz. Yeni iş eklemek için bir { ... } bloğu kopyala.
+   title : boş bırakılırsa tür ve sıra adıyla görünür ("Anime 1")
+   vimeo : ID yazarsan site kendi dosyası yerine Vimeo'yu oynatır (tam kalite için önerilir)
+   files : siteyle gelen web sürümleri (assets/originals/)
+   cuts  : film şeridi. at: saniye, img: o anın karesi
+------------------------------------------------------------------- */
+const ORIGINALS = [
+  { slug: "anime-1", title: "", type: { tr: "Anime", en: "Anime" }, length: { tr: "45 saniye", en: "45 seconds" }, vimeo: "",
+    poster: "anime-1.jpg",
+    files: [
+      { src: "anime-1.av1.mp4", type: 'video/mp4; codecs="av01.0.08M.10, mp4a.40.2"' },
+      { src: "anime-1.hevc.mp4", type: 'video/mp4; codecs="hvc1.1.6.L93.B0, mp4a.40.2"' },
+      { src: "anime-1.h264.mp4", type: "video/mp4" }
+    ],
+    cuts: [
+      { at: 2, img: "anime-1-01.jpg" }, { at: 5.2, img: "anime-1-02.jpg" }, { at: 6, img: "anime-1-03.jpg" }, { at: 12, img: "anime-1-04.jpg" },
+      { at: 14.2, img: "anime-1-05.jpg" }, { at: 18.8, img: "anime-1-06.jpg" }, { at: 23, img: "anime-1-07.jpg" }, { at: 26, img: "anime-1-08.jpg" },
+      { at: 30, img: "anime-1-09.jpg" }, { at: 31.6, img: "anime-1-10.jpg" }, { at: 34, img: "anime-1-11.jpg" }, { at: 35, img: "anime-1-12.jpg" }
+    ] }
+];
+/* Originals'ın türleri. İlk işi eklenen tür "yakında" yazısından kurtulur. */
+const ORIGINAL_TYPES = [
+  { tr: "Anime", en: "Anime" },
+  { tr: "Müzik klibi", en: "Music video" },
+  { tr: "Fashion", en: "Fashion" }
+];
+
 const CATEGORIES = {
   commercials: { tr: "Reklam filmi", en: "Commercial",  filterTr: "Reklam filmleri", filterEn: "Commercials" },
   music:       { tr: "Müzik videosu", en: "Music video", filterTr: "Müzik videoları", filterEn: "Music videos" },
