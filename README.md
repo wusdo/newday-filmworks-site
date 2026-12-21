@@ -16,6 +16,12 @@ Bütün içerik tek dosyada: `js/data.js`
 | Ana sayfada gösterilecek işler | `featured: true` |
 | Müşteri logoları | dosyayı `assets/clients/` içine koy, adını `CLIENTS` listesine yaz |
 
+## NewDay Originals
+
+Seri `js/data.js` içindeki `ORIGINALS` listesinden gelir. Yeni iş için bir `{ ... }` bloğunu kopyala.
+İlk filmin adı boş: `title: "..."` yaz. Vimeo'ya yüklersen `vimeo` alanına ID'yi gir, site o sürümü oynatır.
+`cuts` film şerididir: `at` saniye, `img` o anın karesi.
+
 ## Kareleri eklemek
 
 Yer tutucunun üstünde yazan ada sahip JPG dosyasını `assets/stills/` içine koy; kendiliğinden görünür.
@@ -38,7 +44,7 @@ Doğrudan göndermesi için Formspree gibi bir servisin adresini `SITE.formEndpo
 
 ## Işık rengi
 
-Sitenin vurgu rengi İstanbul'da güneşin o anki yüksekliğinden hesaplanır.
+Logodaki D'nin ve sitenin vurgu rengi İstanbul'da güneşin o anki yüksekliğinden hesaplanır.
 Başka bir saati görmek için adresin sonuna `?saat=08:35` ekle.
 
 Yazı tipi: Archivo, SIL Open Font License 1.1.

@@ -24,19 +24,39 @@
 <section class="hero">
   <div class="reel" id="reel"></div>
   <div class="hero-copy">
-    <h1 class="xl" data-en="Every job is a new day.">Her iş, yeni bir gün.</h1>
+    <h1 class="xl" data-wide data-en="Every job is a new day.">Her iş, yeni bir gün.</h1>
     <button class="play" type="button" id="play-reel"><span class="dee"></span><span data-en="Watch the showreel">Showreel’i izleyin</span></button>
   </div>
 </section>
 
 <section class="wrap air">
-  <p class="say" data-en="NewDay Filmworks is a visual content production studio in Istanbul. We make TV commercials, music videos, AI and 3D work, VFX, drone footage and photography. Our team grows or shrinks to fit each project.">NewDay Filmworks, İstanbul’da bir görsel içerik prodüksiyon stüdyosu. Reklam filmi, müzik videosu, yapay zekâ ve 3D, VFX, drone ve fotoğraf üretiyoruz. Ekibimiz her projeye göre büyür ya da küçülür.</p>
+  <p class="say" data-lit data-en="NewDay Filmworks is a visual content production studio in Istanbul. We make TV commercials, music videos, AI and 3D work, VFX, drone footage and photography. Our team grows or shrinks to fit each project.">NewDay Filmworks, İstanbul’da bir görsel içerik prodüksiyon stüdyosu. Reklam filmi, müzik videosu, yapay zekâ ve 3D, VFX, drone ve fotoğraf üretiyoruz. Ekibimiz her projeye göre büyür ya da küçülür.</p>
 </section>
 
 <section class="wrap">
   <h2 class="sr" data-en="Featured work">Öne çıkan işler</h2>
   <div class="grid" id="featured"></div>
   <p style="padding-top:clamp(48px,5vw,90px)"><a class="md link" href="work.html" data-en="See all work">Bütün işleri görün</a></p>
+</section>
+
+<section class="wrap lightday" id="isik">
+  <div class="sect"><h2 class="lg" data-en="Our logo is lit by the Istanbul sky.">Logomuz İstanbul’un ışığıyla yanar.</h2><p data-en="The D has no fixed colour. We work out how high the sun is over Istanbul right now and give the D the Kelvin value of that sky. Come at sunrise and it is orange, come at night and it is blue. Drag the D and turn the day yourself.">D’nin rengi sabit değil. Güneşin şu an İstanbul’un üzerinde ne kadar yüksekte olduğunu hesaplıyor, gökyüzünün Kelvin değerini D’ye veriyoruz. Gün doğumunda gelen turuncu, gece gelen mavi bir logo görür. D’yi sürükleyin, günü siz çevirin.</p></div>
+  <div id="arc-logo"></div>
+  <p class="md arc-now"><span data-mood></span><span data-clock></span><span data-kelvin></span></p>
+  <div class="arc" id="arc">
+    <div id="arc-glow"></div><svg id="arc-svg" aria-hidden="true"></svg>
+    <input type="range" id="arc-range" min="0" max="1440" step="1" aria-label="İstanbul’da saat">
+    <span id="arc-d"></span>
+  </div>
+  <div class="arc-keys" id="arc-keys"></div>
+</section>
+
+<section class="orig night" aria-label="NewDay Originals">
+  <div class="orig-bg"><img src="assets/originals/anime-1.jpg" alt="" loading="lazy"><video data-loop="assets/originals/onizleme.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div>
+  <div class="orig-copy">
+    <h2 class="orig-logo"></h2>
+    <div class="orig-side"><p class="md" data-en="Days for brands, nights for ourselves. Anime, music videos, fashion: the work where we are the client.">Gündüz markalara, gece kendimize. Anime, müzik klibi, fashion: müşterisi biz olan işler.</p><a class="play" href="originals.html"><span class="dee"></span><span data-en="Enter Originals">Originals’a girin</span></a></div>
+  </div>
 </section>
 
 <section class="wrap air">
