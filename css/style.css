@@ -67,7 +67,7 @@ html.boot.closed::before{content:"";position:fixed;inset:0;background:#000;z-ind
 .top::after{content:"";position:absolute;inset:0 0 -34%;background:linear-gradient(#000 58%,transparent);opacity:0;transition:opacity .4s;pointer-events:none;z-index:-1}
 .top.past::after{opacity:.94}
 .menu .top::after{opacity:0}
-.top.up{transform:translateY(-110%)}
+.top.up{transform:translateY(-175%)}
 .top:focus-within{transform:none}
 .logo{display:block;height:clamp(20px,1.75vw,30px)}
 .logo svg{height:100%;width:auto;overflow:visible}
@@ -85,6 +85,13 @@ html.boot.closed::before{content:"";position:fixed;inset:0;background:#000;z-ind
 .lang button[aria-pressed=true]{color:var(--text);font-weight:600}
 .lang button:hover{color:var(--text)}
 .burger{display:none;padding:10px 0;font-size:1.06em}
+
+/* ---- Menüde Originals: filmlerin renkleri akar, üzerine gelince kare açılır ---- */
+.hot>span:first-child{background:linear-gradient(100deg,#35E6FF,#B96BFF 20%,#FF4454 40%,#FFA32B 60%,#35E6FF 80%,#B96BFF) 0 0/500% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600;animation:reelcolor 9s linear infinite}
+@keyframes reelcolor{to{background-position:-400% 0}}
+.nav .tease{position:absolute;left:50%;top:calc(100% + 10px);width:clamp(260px,24vw,420px);aspect-ratio:16/9;margin-left:calc(clamp(260px,24vw,420px)/-2);background:#000;clip-path:inset(50% 0);visibility:hidden;transition:clip-path .5s var(--open),visibility 0s .5s;pointer-events:none}
+.tease video{width:100%;height:100%;object-fit:cover}
+@media(hover:hover){.hot:hover .tease{clip-path:inset(0);visibility:visible;transition:clip-path .5s var(--open)}}
 
 /* ---- D işareti: oynat tuşu ---- */
 .dee{display:block;width:.5em;height:1em;background:var(--light);border-radius:0 1em 1em 0;transition:transform .6s var(--open),background-color 1s}
@@ -127,9 +134,9 @@ html.boot.closed::before{content:"";position:fixed;inset:0;background:#000;z-ind
 [data-wide] .ln{display:block;white-space:nowrap}
 [data-wide] .wd{display:inline-block}
 [data-wide] i{font-style:normal}
-.lamp{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .8s;pointer-events:none;mix-blend-mode:color-dodge;z-index:1}
-.lamp::before{content:"";position:absolute;width:76vw;height:76vw;left:-38vw;top:-38vw;background:radial-gradient(closest-side,color-mix(in srgb,var(--light) 62%,#000),color-mix(in srgb,var(--light) 20%,#000) 46%,#000)}
-.lamp.on{opacity:.75}
+.lamp{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity 1.2s;pointer-events:none;mix-blend-mode:soft-light;z-index:1}
+.lamp::before{content:"";position:absolute;width:90vw;height:90vw;left:-45vw;top:-45vw;background:radial-gradient(closest-side,var(--light),color-mix(in srgb,var(--light) 55%,transparent) 38%,transparent)}
+.lamp.on{opacity:.42}
 .reel::after{z-index:2}
 [data-lit] span{transition:opacity .25s linear}
 
@@ -161,6 +168,25 @@ html.boot.closed::before{content:"";position:fixed;inset:0;background:#000;z-ind
 .orig-logo{display:block;width:clamp(240px,37vw,720px);flex:none}
 .orig-logo svg{width:100%;height:auto;overflow:visible}
 .orig-logo .d{fill:var(--light)}
+/* Duvar: şeritler filmden filme geçer */
+#wall{display:grid;grid-template-columns:repeat(var(--n,8),1fr)}
+#wall .col{position:relative;overflow:hidden}
+#wall img{left:calc(var(--c)*-100%);width:calc(100%*var(--n));max-width:none}
+#wall .nx{transform:translateY(101%);transition:transform .55s var(--open)}
+#wall .col:nth-child(even) .nx{transform:translateY(-101%)}
+#wall .near .nx{transform:translateY(74%)}
+#wall .col.near:nth-child(even) .nx{transform:translateY(-74%)}
+#wall .col.peekin .nx,#wall .col.go .nx{transform:none}
+#wall .col.snap .nx{transition:none}
+.enter{position:relative;margin-top:26px;font-size:clamp(1.25rem,1.9vw,2.1rem);padding:.8em 1.4em}
+.enter::before{content:"";position:absolute;inset:0;border:3px solid var(--light);pointer-events:none;opacity:0}
+.enter::after{content:"";position:fixed;inset:0}
+.orig .enter::after{position:absolute;inset:-100vh -100vw}
+.beat .enter::before{animation:ring 1.5s var(--soft)}
+@keyframes ring{0%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.28,1.75)}}
+.beat .orig-logo .d{animation:thump .7s var(--soft);transform-box:fill-box;transform-origin:0 50%}
+@keyframes thump{35%{transform:scale(1.13)}}
+.orig:hover .enter{background:var(--k5600)}
 .orig-side{max-width:26em}
 .orig-side .play{margin-top:14px}
 .film{padding:0 var(--pad) var(--air)}
@@ -168,12 +194,21 @@ html.boot.closed::before{content:"";position:fixed;inset:0;background:#000;z-ind
 .screen>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 .screen .go{display:flex;align-items:flex-end;padding:clamp(20px,2.6vw,44px);background:linear-gradient(transparent 60%,rgba(0,0,0,.7))}
 .screen .go:hover .dee{transform:scale(1.14)}
+@media(min-width:861px){
+  .film.box{display:grid;grid-template-columns:auto 1fr;column-gap:clamp(32px,4.4vw,88px);align-items:end}
+  .film.box .screen{width:min(62vw,calc(86svh*var(--ar)))}
+  .film.box .film-cap{flex-direction:column;gap:10px;padding:0}
+  .film.box .film-cap p{text-align:left}
+  .film.box .cuts,.film.box .hint{grid-column:1/-1}
+  .film.box .cuts{margin-top:clamp(36px,4vw,72px)}
+}
+.film.box .screen{aspect-ratio:var(--ar)}
 .film-cap{display:flex;justify-content:space-between;align-items:baseline;gap:32px;padding:26px 0 clamp(36px,4vw,72px)}
 .film-cap p{color:var(--dim);text-align:right}
 .cuts{--h:clamp(260px,29vw,560px);display:flex;gap:4px;height:var(--h)}
 .cuts button{position:relative;overflow:hidden;flex:1 1 0;min-width:0;transition:flex-basis .7s var(--open),flex-grow .7s var(--open);filter:saturate(.8) brightness(.72)}
-.cuts button.on{flex:0 0 calc(var(--h)*1.76);filter:none}
-.cuts img{position:absolute;left:50%;top:0;height:100%;width:calc(var(--h)*1.762);max-width:none;transform:translateX(-50%);object-fit:cover}
+.cuts button.on{flex:0 0 calc(var(--h)*var(--ar,1.76));filter:none}
+.cuts img{position:absolute;left:50%;top:0;height:100%;width:calc(var(--h)*var(--ar,1.762) + 2px);max-width:none;transform:translateX(-50%);object-fit:cover}
 .cuts button:focus-visible{outline-offset:-4px}
 .hint{color:var(--dim);padding-top:16px}
 
@@ -184,12 +219,6 @@ html.boot.closed::before{content:"";position:fixed;inset:0;background:#000;z-ind
 .card.w12{grid-column:span 12}.card.w12 .frame{height:min(41vw,860px)}
 .card.w7{grid-column:span 7}.card.w5{grid-column:span 5}
 .card:hover .frame img{transform:scale(1.035)}
-.card .dee{position:absolute;right:clamp(16px,1.8vw,32px);bottom:clamp(16px,1.8vw,32px);font-size:clamp(44px,4vw,72px);transform:scale(0);z-index:2}
-.card:hover .dee,.card:focus-visible .dee{transform:none}
-@media(hover:hover){
-  .card .dee{left:var(--x,50%);top:var(--y,50%);right:auto;bottom:auto;transform:translate(-42%,-50%);scale:0;transition:scale .45s var(--soft),background-color 1s;font-size:clamp(64px,6.4vw,120px)}
-  .card:hover .dee,.card:focus-visible .dee{transform:translate(-42%,-50%);scale:1}
-}
 .cap{padding-top:18px;display:flex;justify-content:space-between;align-items:baseline;gap:24px}
 .cap h3{max-width:17em}
 .cap span{color:var(--dim);white-space:nowrap}
@@ -305,6 +334,51 @@ dialog iframe{width:min(100vw,177.78vh);height:min(56.25vw,100vh);border:0}
 dialog .x{position:absolute;right:var(--pad);top:24px;z-index:2;padding:10px 0;font-size:1.1em}
 dialog .say{padding:var(--pad);text-align:center}
 
+/* ---- Marka sunumu ---- */
+#deck{position:relative;height:1500vh}
+#deck-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000;contain:paint}
+#deck-stage>*{position:absolute}
+.dk{left:0;top:0;pointer-events:none}
+#dk-d{width:100px;height:200px;background:var(--light);border-radius:0 100px 100px 0;transition:background-color .25s;z-index:5}
+#dk-sea{left:0;right:0;bottom:0;background:#000;z-index:6}
+#dk-hor{left:0;right:0;height:3px;margin-top:-1px;background:var(--text);z-index:7}
+#dk-l,#dk-r{z-index:4}
+#dk-l svg,#dk-r svg,#dk-fw svg{width:100%;height:auto;overflow:visible}
+#dk-film video{width:100%;height:100%;object-fit:cover}
+#dk-kel{font-stretch:68%;font-weight:600;line-height:.9;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+#dk-strip{left:var(--pad);right:var(--pad);height:clamp(8px,1vw,16px);transform-origin:0 50%;background:linear-gradient(90deg,var(--k2000),var(--k3200) 15%,var(--k5600) 45%,#FFF9FB 57%,var(--k10000))}
+#dk-tick{position:absolute;top:-12px;bottom:-12px;width:4px;margin-left:-2px;background:var(--text)}
+#dk-word{font-weight:600;line-height:1;white-space:nowrap;letter-spacing:-.015em}
+#dk-gate{border:3px solid var(--text)}
+#dk-card{background:var(--k5600);color:#000;aspect-ratio:85/55;padding:2vw;display:flex;flex-direction:column;justify-content:space-between;font-size:clamp(.72rem,1vw,1.05rem);line-height:1.4}
+#dk-card img{width:66%}
+#dk-end{aspect-ratio:16/9}
+#dk-end>img:first-child{width:100%;height:100%;object-fit:cover;filter:brightness(.38)}
+#dk-end>img:last-child{position:absolute;width:46%;left:27%;top:50%;transform:translateY(-50%)}
+#dk-av{border-radius:50%;background:var(--k2000);z-index:3}
+.dk-cap{left:var(--pad);bottom:clamp(26px,3vw,52px);max-width:62vw;z-index:8}
+.dk-cap h1,.dk-cap h2{text-wrap:balance}
+.dk-cap h2{font-size:clamp(2rem,4.3vw,5rem);font-stretch:68%;font-weight:600;line-height:1;letter-spacing:-.012em;word-spacing:.07em}
+.dk-cap p{margin-top:.7em;color:var(--dim)}
+#dk-ctl{right:var(--pad);bottom:clamp(26px,3vw,52px);z-index:9;display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap;justify-content:flex-end}
+#dk-ctl .t{padding:10px 0;border-bottom:2px solid currentColor}
+#dk-dots{display:flex;gap:6px;flex-basis:100%;justify-content:flex-end}
+#dk-dots button{width:clamp(22px,2.4vw,38px);height:28px;display:grid;align-items:center;position:relative}
+#dk-dots button::before,#dk-dots i{content:"";grid-area:1/1;height:4px;background:currentColor;opacity:.3}
+#dk-dots i{opacity:1;transform:scaleX(0);transform-origin:0 50%}
+#deck.lit #dk-l,#deck.lit #dk-r,#deck.lit .dk-cap,#deck.lit #dk-ctl{color:#000}
+#deck.lit .dk-cap p{color:#000}
+.swatches.rise button{transition:clip-path .9s var(--open)}
+.swatches.rise button:nth-child(2){transition-delay:.08s}.swatches.rise button:nth-child(3){transition-delay:.16s}.swatches.rise button:nth-child(4){transition-delay:.24s}.swatches.rise button:nth-child(5){transition-delay:.32s}
+.swatches.rise:not(.seen) button{clip-path:inset(50% 0)}
+.swatches.rise.seen button{clip-path:inset(0)}
+.widths.rise p{transition:font-stretch 1.4s var(--open)}
+.widths.rise:not(.seen) p{font-stretch:125%!important}
+.tiles.rise .plate{transition:clip-path .9s var(--open)}
+.tiles.rise .tile:nth-child(3n+2) .plate{transition-delay:.1s}.tiles.rise .tile:nth-child(3n) .plate{transition-delay:.2s}
+.tiles.rise:not(.seen) .plate{clip-path:inset(50% 0)}
+.tiles.rise.seen .plate{clip-path:inset(0)}
+
 /* ---- Marka rehberi ---- */
 .turn{display:grid;grid-template-columns:7fr 5fr;gap:48px var(--gap);align-items:center}
 .stage{position:relative;aspect-ratio:16/10;border-bottom:3px solid var(--text);display:grid;place-items:center;width:100%;overflow:hidden}
@@ -348,13 +422,20 @@ dialog .say{padding:var(--pad);text-align:center}
 
 /* ---- Telefon ---- */
 @media(max-width:860px){
+  .nav .tease{display:none}
+  .dk-cap{max-width:none;right:var(--pad);bottom:128px}
+  .dk-cap h2{font-size:clamp(2.2rem,10vw,3.4rem)}
+  #dk-ctl{left:var(--pad);justify-content:space-between;bottom:24px}
+  #dk-dots{justify-content:space-between}#dk-dots button{flex:1}
+  #deck{height:1100vh}
+  .film.box .film-cap{padding-bottom:36px}
   .lume{padding-left:4px}.lume{font-size:0}.lume b{font-size:1rem;margin:0}
   .logo+.lume{position:relative;z-index:2}
   .orig-copy{flex-direction:column;align-items:flex-start;gap:22px}
   .orig-logo{width:min(74vw,360px)}
   .film{padding-inline:0}.film-cap,.hint{padding-inline:var(--pad)}
   .film-cap{flex-direction:column;gap:6px}.film-cap p{text-align:left}
-  .cuts{--h:46vw;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+  .cuts{--h:calc(81vw/var(--ar,1.76));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
   .cuts button,.cuts button.on{flex:0 0 81vw;filter:none;scroll-snap-align:start}
   .burger{display:block;position:relative;z-index:2}
   .top>.logo{position:relative;z-index:2}
@@ -393,7 +474,6 @@ dialog .say{padding:var(--pad);text-align:center}
   .spec{grid-template-columns:1fr}
   .bcard{font-size:.95rem}
 }
-@media(hover:none){.card .dee{transform:none}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
