@@ -20,7 +20,15 @@ Bütün içerik tek dosyada: `js/data.js`
 
 Seri `js/data.js` içindeki `ORIGINALS` listesinden gelir. Yeni iş için bir `{ ... }` bloğunu kopyala.
 İlk filmin adı boş: `title: "..."` yaz. Vimeo'ya yüklersen `vimeo` alanına ID'yi gir, site o sürümü oynatır.
-`cuts` film şerididir: `at` saniye, `img` o anın karesi.
+`cuts` film şerididir: `at` saniye, `img` o anın karesi. `wall` ana sayfadaki duvarda dönen kareler, `ratio` 16:9 olmayan filmin en-boy oranı.
+
+## Marka sunumu
+
+`brand.html` bir sunumla açılır. Kaydırarak, sağ ve sol ok tuşlarıyla ya da "Sunumu oynat" ile ilerler.
+
+## CSS ya da JS değiştirince
+
+HTML dosyalarındaki `?v=3` sayısını artır; ziyaretçiler eski dosyayı görmez.
 
 ## Kareleri eklemek
 

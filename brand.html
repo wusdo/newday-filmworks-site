@@ -14,29 +14,40 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=3">
 <script>(function(d){d.className="js"+(matchMedia("(prefers-reduced-motion: reduce)").matches?"":" closed boot");setTimeout(function(){d.classList.remove("closed","boot")},4500)})(document.documentElement)</script>
 </head>
 <body data-page="brand" data-title-tr="Marka rehberi | NewDay Filmworks" data-title-en="Brand guide | NewDay Filmworks">
 <a class="skip" href="#main" data-en="Skip to content">İçeriğe geç</a>
 <header class="top" id="top"></header>
 <main id="main">
-<div class="head">
-  <h1 class="xl" data-en="Brand guide">Marka rehberi</h1>
-</div>
-<section class="wrap" style="padding-bottom:var(--air)">
-  <img src="assets/logo/newday-yatay-koyu-zemin.svg" alt="NewDay Filmworks logosu" style="width:100%">
-</section>
-
-<section class="wrap" style="padding-bottom:var(--air)">
-  <div class="turn">
-    <button class="stage" id="stage" type="button" aria-pressed="false" aria-label="D harfini çevir"><span class="big"></span></button>
-    <div>
-      <h2 class="lg" data-en="The D is the day.">D, günün kendisi.</h2>
-      <p style="margin-top:1.2em;max-width:28em" data-en="Upright, it is a letter and a play button. On its back, it is the sun coming up over the horizon. Tap it to turn it.">Dik durduğunda harf ve oynat tuşu. Sırtüstü yattığında ufukta doğan güneş. Üstüne dokunup çevirin.</p>
-    </div>
+<section id="deck" aria-label="Marka sunumu">
+  <div id="deck-stage">
+    <div class="dk" id="dk-film"><video data-src="assets/originals/onizleme.mp4" muted loop playsinline preload="none" poster="assets/stills/nox-balikci.jpg" tabindex="-1" aria-hidden="true"></video></div>
+    <div class="dk" id="dk-kel" aria-hidden="true"></div>
+    <div id="dk-strip"><span id="dk-tick"></span></div>
+    <div class="dk" id="dk-gate"></div>
+    <div class="dk" id="dk-word" data-en="Frame">Kadraj</div>
+    <div class="dk" id="dk-card"><img src="assets/logo/newday-yatay-acik-zemin.svg" alt=""><p><strong data-en="Name Surname">Ad Soyad</strong><br><span data-en="Role">Görev</span><br>newdayfilmworks.com</p></div>
+    <div class="dk" id="dk-end"><img src="assets/stills/nox-balikci.jpg" alt=""><img src="assets/logo/newday-dikey-koyu-zemin.svg" alt=""></div>
+    <div class="dk" id="dk-av"></div>
+    <div class="dk" id="dk-l"><svg viewBox="0 0 508.28 100" aria-hidden="true"><clipPath id="cl"><path d="M0 0H287.89V100H0z"/></clipPath><path clip-path="url(#cl)" fill="currentColor" d="M0 100V0H22.01L45.78 42.91Q46.47 44.18 47.48 46.05Q48.49 47.92 49.49 49.92Q50.48 51.93 51.06 53.6L51.79 53.53Q51.71 50.61 51.71 47.78Q51.71 44.94 51.71 42.91V0H74.19V100H52.23L27.54 55.88Q26.33 53.54 25.15 50.77Q23.98 48 23.05 45.5L22.36 45.57Q22.43 48.06 22.43 50.84Q22.43 53.62 22.43 55.88V100ZM85.19 100V0H151.92V19.68H109.02V39.42H145.98V58.9H109.02V80.32H152.7V100ZM183.59 100 163.7 0H188.36L196.04 49.34Q196.58 52.79 196.97 56.02Q197.35 59.25 197.7 62Q198.04 64.74 198.24 66.76H199.19Q199.36 65.33 199.65 63.05Q199.94 60.78 200.32 58.21Q200.69 55.64 201.05 53.27Q201.41 50.91 201.62 49.34L210.27 0H236.04L244.11 49.34Q244.46 51.48 244.87 54.51Q245.27 57.53 245.69 60.73Q246.11 63.94 246.43 66.76H247.35Q247.47 65.41 247.76 63.2Q248.06 60.98 248.37 58.49Q248.68 55.99 249.05 53.58Q249.42 51.18 249.7 49.34L257.96 0H280.89L260.63 100H234.1L225.16 49.44Q224.7 46.09 224.21 42.75Q223.71 39.41 223.36 36.57Q223.02 33.73 222.81 31.95H221.93Q221.71 33.86 221.24 37.14Q220.77 40.43 220.25 43.77Q219.73 47.11 219.31 49.48L210.25 100ZM340.89 100 368.98 0H399.65L427.81 100H402.59L398.1 81.95H369.67L365.27 100ZM373.93 63.02H393.9L388.25 38.69Q387.92 37.36 387.46 35.26Q386.99 33.15 386.47 30.63Q385.95 28.11 385.42 25.6Q384.9 23.09 384.45 21.05H383.41Q382.94 23.62 382.25 26.88Q381.57 30.14 380.88 33.29Q380.2 36.43 379.61 38.69ZM454.32 100V60.7L423.81 0H449.77L466.23 37.11H467.01L483.76 0H508.28L478.15 60.7V100Z"/></svg></div>
+    <div class="dk" id="dk-r"><svg viewBox="0 0 508.28 100" aria-hidden="true"><clipPath id="cr"><path d="M287.89 0H508.28V100H287.89z"/></clipPath><path clip-path="url(#cr)" fill="currentColor" d="M0 100V0H22.01L45.78 42.91Q46.47 44.18 47.48 46.05Q48.49 47.92 49.49 49.92Q50.48 51.93 51.06 53.6L51.79 53.53Q51.71 50.61 51.71 47.78Q51.71 44.94 51.71 42.91V0H74.19V100H52.23L27.54 55.88Q26.33 53.54 25.15 50.77Q23.98 48 23.05 45.5L22.36 45.57Q22.43 48.06 22.43 50.84Q22.43 53.62 22.43 55.88V100ZM85.19 100V0H151.92V19.68H109.02V39.42H145.98V58.9H109.02V80.32H152.7V100ZM183.59 100 163.7 0H188.36L196.04 49.34Q196.58 52.79 196.97 56.02Q197.35 59.25 197.7 62Q198.04 64.74 198.24 66.76H199.19Q199.36 65.33 199.65 63.05Q199.94 60.78 200.32 58.21Q200.69 55.64 201.05 53.27Q201.41 50.91 201.62 49.34L210.27 0H236.04L244.11 49.34Q244.46 51.48 244.87 54.51Q245.27 57.53 245.69 60.73Q246.11 63.94 246.43 66.76H247.35Q247.47 65.41 247.76 63.2Q248.06 60.98 248.37 58.49Q248.68 55.99 249.05 53.58Q249.42 51.18 249.7 49.34L257.96 0H280.89L260.63 100H234.1L225.16 49.44Q224.7 46.09 224.21 42.75Q223.71 39.41 223.36 36.57Q223.02 33.73 222.81 31.95H221.93Q221.71 33.86 221.24 37.14Q220.77 40.43 220.25 43.77Q219.73 47.11 219.31 49.48L210.25 100ZM340.89 100 368.98 0H399.65L427.81 100H402.59L398.1 81.95H369.67L365.27 100ZM373.93 63.02H393.9L388.25 38.69Q387.92 37.36 387.46 35.26Q386.99 33.15 386.47 30.63Q385.95 28.11 385.42 25.6Q384.9 23.09 384.45 21.05H383.41Q382.94 23.62 382.25 26.88Q381.57 30.14 380.88 33.29Q380.2 36.43 379.61 38.69ZM454.32 100V60.7L423.81 0H449.77L466.23 37.11H467.01L483.76 0H508.28L478.15 60.7V100Z"/></svg></div>
+    <div class="dk" id="dk-fw"><svg viewBox="0 122 508.28 75.18" aria-hidden="true"><path fill="currentColor" d="M0 197.18V122H41.16V129.1H8.07V155.68H37.6V162.79H8.07V197.18ZM50.93 197.18V122H59V197.18ZM68.77 197.18V122H76.84V190.03H105.93V197.18ZM115.71 197.18V122H127.87L143.14 173.5Q143.55 174.84 144.05 176.76Q144.56 178.67 145 180.55Q145.44 182.43 145.73 183.93H146.3Q146.61 182.46 147.07 180.58Q147.54 178.7 148.02 176.8Q148.5 174.9 148.84 173.51L164.12 122H176.23V197.18H168.24V148.77Q168.24 146.9 168.3 144.08Q168.36 141.25 168.42 138.3Q168.48 135.35 168.48 133.32H167.85Q167.56 134.77 167.08 136.64Q166.59 138.51 166.1 140.36Q165.6 142.22 165.14 143.64L148.99 197.18H142.67L126.56 143.65Q126.15 142.42 125.68 140.66Q125.21 138.91 124.75 136.98Q124.3 135.04 123.86 133.32H123.25Q123.32 135.56 123.36 138.53Q123.39 141.49 123.43 144.23Q123.47 146.96 123.47 148.77V197.18ZM202.49 197.18 186 122H194.36L204.86 171.89Q205.35 174.44 205.74 176.86Q206.13 179.28 206.47 181.34Q206.81 183.4 206.99 184.83H207.66Q207.86 183.75 208.12 182.11Q208.39 180.46 208.72 178.58Q209.05 176.7 209.38 174.93Q209.71 173.15 209.97 171.89L220.82 122H230.15L240.34 171.89Q240.72 173.65 241.09 175.94Q241.46 178.23 241.82 180.57Q242.18 182.91 242.4 184.83H243.05Q243.24 183.77 243.54 182.14Q243.83 180.51 244.19 178.66Q244.55 176.81 244.89 175.01Q245.23 173.22 245.5 171.89L256.73 122H264.48L246.98 197.18H237.92L227.5 147.25Q227.1 144.94 226.68 142.48Q226.27 140.02 225.97 137.85Q225.68 135.69 225.48 134.24H224.88Q224.68 135.69 224.26 138.07Q223.84 140.45 223.39 142.93Q222.93 145.42 222.53 147.27L211.61 197.18ZM297.96 198.49Q288.53 198.49 281.87 194.2Q275.21 189.92 271.72 181.27Q268.24 172.63 268.24 159.6Q268.24 146.52 271.72 137.9Q275.21 129.28 281.87 124.98Q288.53 120.69 297.96 120.69Q307.49 120.69 314.1 124.98Q320.71 129.28 324.19 137.9Q327.66 146.52 327.66 159.6Q327.66 172.63 324.19 181.27Q320.71 189.92 314.1 194.2Q307.49 198.49 297.96 198.49ZM297.96 191.41Q302.91 191.41 306.86 189.63Q310.81 187.86 313.6 184.17Q316.38 180.48 317.85 174.81Q319.33 169.13 319.33 161.26V157.89Q319.33 150 317.85 144.31Q316.38 138.63 313.6 134.95Q310.81 131.27 306.86 129.52Q302.91 127.77 297.96 127.77Q293.02 127.77 289.05 129.52Q285.09 131.27 282.3 134.95Q279.52 138.63 278.05 144.31Q276.59 150 276.59 157.89V161.26Q276.59 169.13 278.05 174.81Q279.52 180.48 282.3 184.17Q285.09 187.86 289.05 189.63Q293.02 191.41 297.96 191.41ZM337.44 197.18V122H365.62Q373.38 122 377.98 124.76Q382.57 127.53 384.58 132.23Q386.59 136.93 386.59 142.91Q386.59 151.01 383.43 156.43Q380.27 161.85 375.14 164.15L389.71 197.18H380.96L367.31 166.2H345.51V197.18ZM345.51 159.13H365.22Q371.87 159.13 375.15 154.85Q378.43 150.57 378.43 143.23Q378.43 138.78 377.12 135.64Q375.82 132.51 372.82 130.81Q369.81 129.1 364.62 129.1H345.51ZM399.48 197.18V122H407.56V163.92L439.29 122H448.54L425.92 151.9L449.58 197.18H440.4L420.5 159L407.56 175.05V197.18ZM483.89 198.49Q478.74 198.49 474.26 197.45Q469.77 196.41 466.45 193.88Q463.13 191.34 461.24 187.05Q459.35 182.75 459.35 176.21Q459.35 175.64 459.36 175.17Q459.36 174.7 459.4 174.18H467.47Q467.44 174.68 467.42 175.32Q467.4 175.95 467.4 176.51Q467.4 181.67 469.25 184.98Q471.11 188.28 474.74 189.84Q478.37 191.41 483.56 191.41Q485.86 191.41 488.2 190.98Q490.53 190.55 492.66 189.54Q494.79 188.54 496.44 186.93Q498.09 185.32 499.05 182.93Q500.01 180.54 500.01 177.26Q500.01 173.42 498.36 170.82Q496.71 168.21 493.9 166.48Q491.1 164.75 487.61 163.42Q484.13 162.09 480.4 160.85Q476.67 159.62 473.18 158.06Q469.7 156.49 466.9 154.22Q464.09 151.95 462.44 148.59Q460.79 145.23 460.79 140.38Q460.79 135.58 462.38 131.89Q463.97 128.2 466.99 125.71Q470.02 123.22 474.32 121.95Q478.63 120.69 484.03 120.69Q489.03 120.69 493.16 121.86Q497.29 123.03 500.3 125.49Q503.3 127.95 504.95 131.85Q506.59 135.74 506.59 141.26V142.76H498.62V140.76Q498.62 136.67 496.95 133.77Q495.28 130.88 492.12 129.32Q488.96 127.77 484.4 127.77Q479.6 127.77 476.16 129.03Q472.73 130.29 470.88 132.89Q469.04 135.49 469.04 139.52Q469.04 143.22 470.68 145.71Q472.33 148.19 475.16 149.85Q477.98 151.52 481.46 152.8Q484.94 154.09 488.66 155.32Q492.38 156.56 495.86 158.15Q499.34 159.74 502.16 162.07Q504.99 164.41 506.63 167.88Q508.28 171.36 508.28 176.35Q508.28 184.27 505.17 189.15Q502.05 194.02 496.54 196.25Q491.04 198.49 483.89 198.49Z"/></svg></div>
+    <span class="dk" id="dk-d"></span>
+    <div id="dk-sea"></div><div id="dk-hor"></div>
+    <div class="dk-cap"><h1 class="xl" data-en="Brand guide">Marka rehberi</h1><p data-en="Eight scenes, one actor: the D.">Sekiz sahne, tek oyuncu: D.</p></div>
+    <div class="dk-cap"><h2 data-en="It starts on the horizon.">Güneş ufukta başlar.</h2></div>
+    <div class="dk-cap"><h2 data-en="It stands up and becomes the D.">Ayağa kalkar, D olur.</h2></div>
+    <div class="dk-cap"><h2 data-en="The same D is the play button.">Aynı D, oynat tuşu.</h2></div>
+    <div class="dk-cap"><h2 data-en="It has no colour, only light.">Rengi yok, ışığı var.</h2></div>
+    <div class="dk-cap"><h2 data-en="Letters open up like a frame.">Harfler kadraj gibi açılır.</h2></div>
+    <div class="dk-cap"><h2 data-en="The same light on every surface.">Her yüzeyde aynı ışık.</h2></div>
+    <div class="dk-cap"><h2 data-en="New day.">Yeni gün.</h2></div>
+    <div id="dk-ctl"><div id="dk-dots"></div><button class="t" type="button" id="dk-play"></button><button class="t" type="button" id="dk-full" data-en="Full screen">Tam ekran</button></div>
   </div>
 </section>
+<div style="height:var(--air)"></div>
 
 <section class="wrap" style="padding-bottom:var(--air)">
   <div class="sect"><h2 class="lg" data-en="Logo">Logo</h2><p data-en="Always leave one D width of clear space around it. Smallest size: horizontal logo 120 px or 30 mm, short logo 56 px or 14 mm. Below that, use the icon.">Çevresinde her zaman bir D genişliği kadar boşluk bırak. En küçük boy: yatay logo 120 px ya da 30 mm, kısa logo 56 px ya da 14 mm. Daha küçüğü için ikon.</p></div>
@@ -85,14 +96,6 @@
 </section>
 
 <section class="wrap" style="padding-bottom:var(--air)">
-  <div class="sect"><h2 class="lg" data-en="Frame and motion">Kare ve hareket</h2><p data-en="Stills run edge to edge with sharp corners and nothing on top. There is one motion idea: the screen closes to a horizon line, and the new day opens from it.">Kareler kenardan kenara, köşeleri keskin, üstünde süs yok. Tek hareket fikri var: ekran ufuk çizgisine kapanır ve yeni gün o çizgiden açılır.</p></div>
-  <div class="tiles">
-    <div class="tile" style="grid-column:1/-1"><div class="frame" style="aspect-ratio:2.39"><img src="assets/stills/nox-hamsi.jpg" alt="Nox Hamsi filminden bir kare" style="object-position:50% 40%"></div></div>
-  </div>
-  <p style="padding-top:36px"><button class="btn lit" type="button" id="replay" data-en="Play the transition">Geçişi oynatın</button></p>
-</section>
-
-<section class="wrap" style="padding-bottom:var(--air)">
   <h2 class="lg" style="margin-bottom:.7em" data-en="In use">Kullanımda</h2>
   <div class="tiles">
     <div class="tile"><div class="plate"><div class="bcard" style="background:var(--k5600);color:#000"><img src="assets/logo/newday-yatay-acik-zemin.svg" alt=""><p><strong data-en="Name Surname">Ad Soyad</strong><br><span data-en="Role">Görev</span><br>newdayfilmworks.com</p></div></div><div class="cap"><p data-en="Business card, front">Kartvizit, ön</p></div></div>
@@ -103,7 +106,7 @@
 </section>
 </main>
 <footer class="foot" id="foot"></footer>
-<script src="js/data.js"></script>
-<script src="js/main.js"></script>
+<script src="js/data.js?v=3"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>
