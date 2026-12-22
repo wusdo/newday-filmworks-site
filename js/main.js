@@ -92,7 +92,7 @@
       '<button class="burger" type="button" aria-expanded="false" aria-controls="nav">' + L("Menü", "Menu") + "</button>" +
       '<nav class="nav" id="nav" aria-label="' + L("Ana menü", "Main") + '">' +
       '<a href="work.html"' + cur("work") + ">" + L("İşler", "Work") + "</a>" +
-      '<a href="originals.html"' + cur("originals") + ">Originals</a>" +
+      '<a class="hot" href="originals.html"' + cur("originals") + '><span>Originals</span><span class="tease" aria-hidden="true"><video muted loop playsinline preload="none" data-src="assets/originals/onizleme.mp4"></video></span></a>' +
       '<a href="about.html"' + cur("about") + ">" + L("Hakkımızda", "About") + "</a>" +
       '<a href="contact.html"' + cur("contact") + ">" + L("İletişim", "Contact") + "</a>" +
       '<div class="lang" role="group" aria-label="' + L("Dil", "Language") + '">' +
@@ -109,6 +109,12 @@
         'It is <strong data-clock></strong> in Istanbul and the sky is at about <strong data-kelvin></strong>. <a href="index.html#isik">That is where the D gets its colour.</a>') +
       "</p><p>© " + new Date().getFullYear() + " NewDay Filmworks</p></div>";
     setLight(root.classList.contains("holding") ? held : null);
+    /* Originals: menüde üzerine gelince filmlerden kareler oynar */
+    var hot = $(".hot"), tv = $("video", hot);
+    if (canHover && !calm) {
+      hot.onpointerenter = function () { if (!tv.src) tv.src = tv.dataset.src; var p = tv.play(); if (p) p.catch(function () {}); };
+      hot.onpointerleave = function () { tv.pause(); };
+    }
   }
 
   /* ---------------- Dil: HTML'de Türkçe durur, İngilizcesi data-en içindedir ---------------- */
@@ -179,7 +185,7 @@
 
   function card(p) {
     return '<a class="card" data-cat="' + p.cat + '" data-slug="' + p.slug + '" href="project.html?p=' + p.slug + '"><div class="frame">' +
-      still(p.slug + ".jpg", "", p.focus) + '<div class="peek"></div><span class="dee"></span></div><div class="cap"><h3 class="md">' +
+      still(p.slug + ".jpg", "", p.focus) + '<div class="peek"></div></div><div class="cap"><h3 class="md">' +
       esc(t(p.title)) + "</h3><span>" + t(CATEGORIES[p.cat]) + "</span></div></a>";
   }
   /* Satır düzeni: tam, 7+5, 5+7 */
@@ -192,7 +198,6 @@
     }
   }
   function hoverPreview(c) {
-    if (canHover) $$(".card .frame", c).forEach(followD);
     if (!canHover || calm) return;
     $$(".card", c).forEach(function (a) {
       var p = PROJECTS.filter(function (x) { return x.slug === a.dataset.slug; })[0], box = $(".peek", a), wait, stop;
@@ -203,21 +208,7 @@
   }
   function visibleProjects() { return PROJECTS.filter(function (p) { return SITE.draft || !p.placeholder; }); }
 
-  /* D imleci: karenin içinde fareyi yumuşakça izler */
-  function followD(f) {
-    var d = $(".dee", f), x = 0, y = 0, tx = 0, ty = 0, run = 0;
-    if (!d) return;
-    var step = function () {
-      x += (tx - x) * .16; y += (ty - y) * .16;
-      d.style.setProperty("--x", x.toFixed(1) + "px"); d.style.setProperty("--y", y.toFixed(1) + "px");
-      run = Math.abs(tx - x) + Math.abs(ty - y) > .3 ? requestAnimationFrame(step) : 0;
-    };
-    var read = function (ev) { var r = f.getBoundingClientRect(); tx = ev.clientX - r.left; ty = ev.clientY - r.top; };
-    f.addEventListener("pointerenter", function (ev) { read(ev); x = tx; y = ty; if (!run) run = requestAnimationFrame(step); });
-    f.addEventListener("pointermove", function (ev) { read(ev); if (calm) { x = tx; y = ty; } if (!run) run = requestAnimationFrame(step); });
-  }
-
-  /* Gezici lamba: farenin altındaki kareyi o anki ışıkla aydınlatır */
+  /* Gezici lamba: fareyi izleyen yumuşak ışık, görüntüyü asla patlatmaz */
   function lamp(area, box) {
     if (!canHover || calm || !area || !box) return;
     var l = document.createElement("div"), x = 0, y = 0, tx = 0, ty = 0, run = 0;
@@ -334,7 +325,7 @@
     var box = $("#films");
     box.innerHTML = ORIGINALS.map(function (o, i) {
       var title = origTitle(o, i);
-      return '<article class="film" data-i="' + i + '"><div class="screen"><img src="assets/originals/' + esc(o.poster) + '" alt="' + esc(title) + '"><button type="button" class="go" aria-label="' + esc(L("Oynat: ", "Play: ") + title) + '"><span class="play"><span class="dee"></span>' + L("Filmi izleyin", "Watch the film") + "</span></button></div>" +
+      return '<article class="film' + (o.ratio ? " box" : "") + '" data-i="' + i + '"' + (o.ratio ? ' style="--ar:' + o.ratio + '"' : "") + '><div class="screen"><img src="assets/originals/' + esc(o.poster) + '" alt="' + esc(title) + '"><button type="button" class="go" aria-label="' + esc(L("Oynat: ", "Play: ") + title) + '"><span class="play"><span class="dee"></span>' + L("Filmi izleyin", "Watch the film") + "</span></button></div>" +
         '<div class="film-cap"><h2 class="lg">' + esc(title) + "</h2><p>" + t(o.type) + ", " + t(o.length) + (t(o.title) ? "" : "<br>" + todo("Filmin adı eklenecek", "Film title to be added")) + "</p></div>" +
         ((o.cuts || []).length ? '<div class="cuts" role="group" aria-label="' + L("Film şeridi", "Film strip") + '">' + o.cuts.map(function (c, n) { return '<button type="button" data-at="' + c.at + '"' + (n === 9 ? ' class="on"' : "") + ' aria-label="' + L(Math.floor(c.at) + ". saniyeden oynat", "Play from second " + Math.floor(c.at)) + '"><img src="assets/originals/' + esc(c.img) + '" alt="" loading="lazy"></button>'; }).join("") + '</div><p class="hint">' + L("Şeritten bir an seçin, film oradan başlasın.", "Pick a moment on the strip and the film starts there.") + "</p>" : "") + "</article>";
     }).join("");
@@ -361,6 +352,41 @@
       var n = ORIGINALS.filter(function (o) { return o.type.tr === y.tr; }).length;
       return '<li><h3 class="lg">' + t(y) + "</h3><p>" + (n ? n + L(" film", n > 1 ? " films" : " film") : L("Yakında", "Coming soon")) + "</p></li>";
     }).join("");
+  }
+
+  /* Originals duvarı: 8 şerit, filmden filme soldan sağa süpürülerek geçer.
+     Fare hangi şeridin üstündeyse orada bir sonraki film görünür. */
+  function origWall() {
+    var w = $("#wall"); if (!w) return;
+    var N = innerWidth < 700 ? 5 : 8, pics = [], longest = 0;
+    ORIGINALS.forEach(function (o) { longest = Math.max(longest, (o.wall || []).length); });
+    for (var i = 0; i < longest; i++) ORIGINALS.forEach(function (o) { if (o.wall && o.wall[i]) pics.push("assets/originals/" + o.wall[i]); });
+    if (!pics.length) return;
+    w.style.setProperty("--n", N);
+    w.innerHTML = Array.apply(null, Array(N)).map(function (_, c) { return '<div class="col" style="--c:' + c + '"><img alt="" src="' + pics[0] + '"><img alt="" class="nx" src="' + (pics[1] || pics[0]) + '"></div>'; }).join("");
+    if (calm || pics.length < 2) return;
+    pics.forEach(function (p) { var im = new Image(); im.src = p; });
+    var cols = $$(".col", w), k = 0, seen = false, sec = w.closest("section");
+    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }, { threshold: .25 }).observe(w);
+    setInterval(function () {
+      if (!seen || document.hidden) return;
+      k = (k + 1) % pics.length;
+      sec.classList.remove("beat"); void sec.offsetWidth; sec.classList.add("beat");
+      cols.forEach(function (c, i) {
+        setTimeout(function () {
+          c.classList.add("go");
+          setTimeout(function () {
+            var im = $$("img", c), set = function () { c.classList.add("snap"); c.classList.remove("go"); im[1].src = pics[(k + 1) % pics.length]; void c.offsetWidth; setTimeout(function () { c.classList.remove("snap"); }, 40); };
+            im[0].src = im[1].src; if (im[0].decode) im[0].decode().then(set, set); else set();
+          }, 620);
+        }, i * 85);
+      });
+    }, 3200);
+    if (canHover) sec.addEventListener("pointermove", function (ev) {
+      var r = w.getBoundingClientRect(), at = Math.floor((ev.clientX - r.left) / r.width * N);
+      cols.forEach(function (c, i) { c.classList.toggle("peekin", i === at); c.classList.toggle("near", Math.abs(i - at) === 1); });
+    });
+    sec.addEventListener("pointerleave", function () { cols.forEach(function (c) { c.classList.remove("peekin", "near"); }); });
   }
 
   /* ---------------- Sayfalar ---------------- */
@@ -468,12 +494,13 @@
   }
 
   /* ---------------- Kaydırmaya bağlı iki hareket: hero ufka kapanır, güneş doğar ---------------- */
-  var reel = $("#reel"), sun = $(".sun"), disc = $(".sun-disc"), top = $("#top"), last = 0, tick = false;
+  var wall = $("#wall"), reel = $("#reel"), sun = $(".sun"), disc = $(".sun-disc"), top = $("#top"), last = 0, tick = false;
   function onScroll() {
     tick = false; shine();
     var y = scrollY, h = innerHeight;
     if (!calm) {
       if (reel && y < h) reel.style.clipPath = "inset(" + (y / h * 34).toFixed(2) + "% 0)";
+      if (wall) { var wr = wall.getBoundingClientRect(), g = Math.min(1, Math.max(0, (h - wr.top) / (h * .85))); wall.style.clipPath = "inset(" + ((1 - g) * 42).toFixed(2) + "% 0)"; }
       if (sun) {
         var r = sun.getBoundingClientRect(), f = Math.min(1, Math.max(0, (h - r.top) / Math.min(r.height, h * 1.02)));
         disc.style.setProperty("--rise", ((1 - f) * 72).toFixed(2) + "%");
@@ -544,8 +571,7 @@
 
   /* ---------------- Marka rehberi ---------------- */
   function brand() {
-    var stage = $("#stage");
-    stage.onclick = function () { stage.setAttribute("aria-pressed", stage.getAttribute("aria-pressed") !== "true"); };
+    deck();
     var h = $("#hour"), now = istanbul(held || new Date()).split(":");
     h.value = +now[0] * 60 + +now[1];
     h.oninput = function () {
@@ -555,7 +581,6 @@
       h.setAttribute("aria-valuetext", light.clock + ", " + light.kelvin + " K");
     };
     $("#hour-now").onclick = function () { root.classList.remove("holding"); held = null; setLight(); var n = istanbul(new Date()).split(":"); h.value = +n[0] * 60 + +n[1]; };
-    $("#replay").onclick = function () { if (calm) return; root.classList.add("closed"); setTimeout(openShutter, 1000); };
     $$(".swatches button").forEach(function (b) {
       b.onclick = function () {
         var out = $("#copied"), hex = b.dataset.hex, say = function () { out.textContent = hex + L(" kopyalandı", " copied"); };
@@ -565,11 +590,110 @@
     });
   }
 
+  /* ---------------- Marka sunumu: tek plan, başrolde D ----------------
+     p = sahne numarası (0 ile 7 arası). Kaydırma, oklar ve oynat düğmesi hep aynı p'yi sürer. */
+  function deck() {
+    var box = $("#deck"), stage = $("#deck-stage"), $id = function (i) { return $("#dk-" + i); };
+    var D = $id("d"), sea = $id("sea"), hor = $id("hor"), l = $id("l"), rr = $id("r"), fw = $id("fw"), film = $id("film"), kel = $id("kel"), strip = $id("strip"), tick = $id("tick"), word = $id("word"), gate = $id("gate"), card = $id("card"), end = $id("end"), av = $id("av"), vid = $("video", film);
+    var caps = $$(".dk-cap", box), N = caps.length - 1, dots = $("#dk-dots"), playB = $("#dk-play"), fullB = $("#dk-full");
+    var W, H, wide_, U, p = -1, raf = 0;
+    /* Zaman çizelgesi: [sahne, değer] noktaları arasında yumuşak geçiş */
+    var T = function (q, k) {
+      if (q <= k[0][0]) return k[0][1];
+      for (var i = 1; i < k.length; i++) if (q <= k[i][0]) { var a = k[i - 1], b = k[i], f = (q - a[0]) / (b[0] - a[0]); f = f < .5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2; return a[1] + (b[1] - a[1]) * f; }
+      return k[k.length - 1][1];
+    };
+    var band = function (q, a, b, e) { return Math.min(T(q, [[a - e, 0], [a, 1]]), T(q, [[b, 1], [b + e, 0]])); };
+    var mv = function (el, x, y, extra) { el.style.transform = "translate(" + x.toFixed(2) + "px," + y.toFixed(2) + "px)" + (extra || ""); };
+    function size() { W = stage.clientWidth; H = stage.clientHeight; wide_ = W > H; U = Math.min(W, H); draw(p < 0 ? 0 : p, true); }
+    function draw(q, force) {
+      if (q === p && !force) return; p = q;
+      var cx = W / 2, cy = H * (wide_ ? .44 : .4), hy = H * (wide_ ? .6 : .52);
+      var lw = Math.min(W * .84, H * 1.3), lh = lw * 100 / 508.28, lx = cx - lw / 2, sy = cy - lh * .42, ly = sy - lh / 2;
+      var dInLogo = lx + (287.89 + 25) / 508.28 * lw;
+      var fwid = Math.min(W * (wide_ ? .7 : .92), H * .74 * 16 / 9), fh = fwid * 9 / 16;
+      var ax = wide_ ? W * .868 : W * .74, ay = wide_ ? cy : H * .17, ar = wide_ ? Math.min(H * .15, W * .085) : W * .135;
+      var sunH = U * (wide_ ? .74 : .9), kH = H * (wide_ ? .46 : .26), kx = wide_ ? W * .76 : cx, ky = wide_ ? cy : H * .24;
+      var last = Math.min(W * .84, H * 1.45), lastH = last * 100 / 508.28, lastX = cx - last / 2 + (287.89 + 25) / 508.28 * last, lastY = H * .46;
+      /* yazı sahnesi: kelime ve kadraj birlikte açılır */
+      var ws = T(q, [[4.55, 62], [4.95, 62], [5.35, 125]]), won = band(q, 4.75, 5.4, .2);
+      word.style.fontStretch = ws + "%"; word.style.fontSize = U * (wide_ ? .3 : .19) + "px";
+      var ww = won > 0 ? word.offsetWidth : 0, wx = cx - ww / 2 - (wide_ ? 0 : U * .06), gh = U * (wide_ ? .42 : .34), pad_ = U * .07;
+      word.style.visibility = won > 0 ? "visible" : "hidden"; word.style.clipPath = "inset(" + (50 - 75 * won) + "% -10%)"; mv(word, wx, cy - word.offsetHeight / 2);
+      gate.style.width = ww + pad_ * 2 + "px"; gate.style.height = gh + "px"; gate.style.opacity = won; mv(gate, wx - pad_, cy - gh / 2);
+      var dotH = U * .1, dotX = wx + ww + pad_ + dotH * .6;
+      /* D */
+      var h = T(q, [[1.15, sunH], [1.8, lh], [2.3, lh], [2.75, U * .24], [3.3, U * .24], [3.75, kH], [4.35, kH], [4.75, dotH], [5.35, dotH], [5.8, ar * 1.15], [6.35, ar * 1.15], [6.85, lastH]]);
+      var x = T(q, [[1.15, cx], [1.8, dInLogo], [2.3, dInLogo], [2.75, cx], [3.3, cx], [3.75, kx], [4.35, kx], [4.75, dotX], [5.35, dotX], [5.8, ax], [6.35, ax], [6.85, lastX]]);
+      var y = T(q, [[0, hy + sunH * .06], [.75, hy - sunH / 4], [1.15, hy - sunH / 4], [1.8, sy], [2.3, sy], [2.75, cy], [3.3, cy], [3.75, ky], [4.35, ky], [4.75, cy], [5.35, cy], [5.8, ay], [6.35, ay], [6.85, lastY]]);
+      var r = T(q, [[1.15, -90], [1.8, 0], [3.7, 0], [4.35, 360]]);
+      mv(D, x, y, " translate(-50%,-50%) rotate(" + r.toFixed(2) + "deg) scale(" + (h / 200).toFixed(4) + ")");
+      var k = T(q, [[3.6, 2000], [4.4, 10000]]), lit_ = q > 3.45 && q < 5.6 ? "rgb(" + kelvinRGB(q < 4.5 ? k : T(q, [[4.5, 10000], [5.2, 2000]])).join(",") + ")" : "#FF890E";
+      D.style.background = q > 5.72 ? "#000" : lit_;
+      /* ufuk */
+      sea.style.visibility = q < .8 ? "visible" : "hidden"; sea.style.top = hy + "px";
+      hor.style.top = hy + "px"; hor.style.transform = "scaleX(" + T(q, [[1.12, 1], [1.42, 0]]) + ")";
+      /* logo iki yandan gelir */
+      var lo = band(q, 1.85, 2.3, .55), inL = 1 - T(q, [[1.35, 0], [1.85, 1]]) + T(q, [[2.3, 0], [2.7, 1]]);
+      [l, rr].forEach(function (e, i) { e.style.width = lw + "px"; e.style.visibility = lo > 0 ? "visible" : "hidden"; mv(e, lx + (i ? 1 : -1) * inL * W * .75, ly); });
+      fw.style.width = lw + "px"; mv(fw, lx, ly + lh * 1.22); fw.style.clipPath = "inset(0 " + (100 - 100 * band(q, 2, 2.25, .22)) + "% 0 0)";
+      /* oynat: kare ufuktan açılır */
+      var fo = band(q, 3, 3.3, .3); film.style.width = fwid + "px"; film.style.height = fh + "px"; mv(film, cx - fwid / 2, cy - fh / 2); film.style.clipPath = "inset(" + (50 - 50 * fo) + "% 0)"; film.style.visibility = fo > 0 ? "visible" : "hidden";
+      if (fo > .5 && !calm) { if (!vid.src) vid.src = vid.dataset.src; if (vid.paused) { var pr = vid.play(); if (pr) pr.catch(function () {}); } } else if (!vid.paused) vid.pause();
+      /* ışık */
+      var ko = band(q, 3.8, 4.35, .22); kel.style.opacity = ko; kel.style.color = lit_; kel.textContent = (Math.round(k / 100) * 100).toLocaleString(lang === "en" ? "en-GB" : "tr-TR", { useGrouping: "always" }) + " K";
+      kel.style.fontSize = (wide_ ? Math.min(W * .15, H * .34) : W * .25) + "px"; mv(kel, wide_ ? W * .044 : W * .05, wide_ ? cy - kel.offsetHeight / 2 : H * .42);
+      strip.style.top = (wide_ ? H * .72 : H * .6) + "px"; strip.style.transform = "scaleX(" + ko + ")"; tick.style.left = (k - 2000) / 80 + "%"; tick.style.opacity = ko;
+      /* kullanım */
+      var u = band(q, 5.85, 6.35, .45), cardW = wide_ ? W * .27 : W * .5, endW = wide_ ? Math.min(W * .4, H * .8) : W * .86;
+      card.style.width = cardW + "px"; card.style.visibility = end.style.visibility = u > 0 ? "visible" : "hidden";
+      mv(card, wide_ ? W * .044 : W * .06, (wide_ ? cy : H * .17) - cardW * 55 / 85 / 2, " perspective(1400px) translateX(" + (1 - u) * -W * .5 + "px) rotateY(" + T(q, [[5.4, 180], [6.05, 0]]) + "deg)");
+      end.style.width = endW + "px"; mv(end, wide_ ? W * .55 - endW / 2 : W * .07, (wide_ ? cy : H * .43) - endW * 9 / 32); end.style.clipPath = "inset(" + (50 - 50 * u) + "% 0)";
+      /* son: profil dairesi bütün perdeyi aydınlatır */
+      var avS = T(q, [[5.45, 0], [5.85, 1], [6.35, 1], [6.8, Math.hypot(W, H) * 1.1 / ar]]);
+      av.style.width = av.style.height = ar * 2 + "px"; mv(av, ax, ay, " translate(-50%,-50%) scale(" + avS.toFixed(4) + ")"); av.style.visibility = avS > 0 ? "visible" : "hidden";
+      var z = T(q, [[6.6, 1], [6.95, 0]]), z2 = q > 6.5; box.classList.toggle("lit", q > 6.62);
+      if (z2) [l, rr].forEach(function (e, i) { e.style.visibility = "visible"; e.style.width = last + "px"; mv(e, cx - last / 2 + (i ? 1 : -1) * z * W * .8, lastY - lastH / 2); });
+      caps.forEach(function (c, i) { var o = band(q, i - .22 - (i ? 0 : 1), i + .3 + (i === N ? 1 : 0), .16); c.style.clipPath = "inset(" + (50 - 75 * o) + "% -5%)"; c.style.visibility = o > 0 ? "visible" : "hidden"; });
+      var now = Math.max(0, Math.min(N, Math.round(q)));
+      $$("button", dots).forEach(function (b, i) { b.setAttribute("aria-current", i === now); b.firstChild.style.transform = "scaleX(" + Math.max(0, Math.min(1, q - i + .5)) + ")"; });
+    }
+    var topOf = function () { return box.getBoundingClientRect().top + scrollY; }, span = function () { return box.offsetHeight - H; };
+    function read() { raf = 0; var q = Math.max(0, Math.min(N, (scrollY - topOf()) / span() * N)); draw(calm ? Math.round(q) : q); }
+    addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(read); }, { passive: true });
+    addEventListener("resize", size);
+    var to = function (q) { scrollTo({ top: topOf() + q / N * span(), behavior: "instant" }); };
+    var anim = 0, playing = false;
+    function label() { playB.textContent = playing ? L("Durdur", "Pause") : L("Sunumu oynat", "Play presentation"); }
+    function stop() { cancelAnimationFrame(anim); anim = 0; if (playing) { playing = false; label(); } }
+    function glide(target, ms, done) {
+      cancelAnimationFrame(anim); if (calm) { to(target); if (done) done(); return; }
+      var from = Math.max(0, p), t0 = performance.now();
+      (function run(t) { var f = Math.min(1, Math.max(0, (t - t0) / ms)); to(from + (target - from) * (f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2)); if (f < 1) anim = requestAnimationFrame(run); else { anim = 0; if (done) done(); } })(t0);
+    }
+    function next() { if (!playing) return; if (p >= N - .01) { stop(); return; } glide(Math.floor(p + 1.02), 1900, function () { setTimeout(next, 1500); }); }
+    playB.onclick = function () { if (playing) { stop(); return; } playing = true; label(); if (p >= N - .05) to(0); requestAnimationFrame(function () { setTimeout(next, 500); }); };
+    ["wheel", "touchstart"].forEach(function (e) { addEventListener(e, stop, { passive: true }); });
+    var step = function (d) { stop(); glide(Math.max(0, Math.min(N, Math.round(p) + d)), 1100); };
+    addEventListener("keydown", function (ev) {
+      var r = box.getBoundingClientRect(); if (r.top > 40 || r.bottom < H - 40 || /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return;
+      if (ev.key === "ArrowRight" || ev.key === "PageDown") { ev.preventDefault(); if (p < N - .05) step(1); }
+      if (ev.key === "ArrowLeft" || ev.key === "PageUp") { ev.preventDefault(); step(-1); }
+    });
+    dots.innerHTML = caps.map(function (c, i) { return '<button type="button" aria-label="' + (i + 1) + '"><i></i></button>'; }).join("");
+    dots.onclick = function (ev) { var b = ev.target.closest("button"); if (b) { stop(); glide($$("button", dots).indexOf(b), 1100); } };
+    if (document.documentElement.requestFullscreen) fullB.onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }; else fullB.hidden = true;
+    deck.say = function () { label(); if (p >= 0) draw(p, true); }; label(); size(); read();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+    /* Rehberin geri kalanı görünürken açılır */
+    if (looker && !calm) $$(".swatches,.widths,.tiles", $("#main")).forEach(function (e) { e.classList.add("rise"); looker.observe(e); });
+  }
+
   /* ---------------- Başlat ---------------- */
-  function render() { phCount = 0; root.classList.remove("menu"); document.body.style.overflow = ""; translate(); buildShell(); $$(".orig-logo").forEach(function (e) { e.innerHTML = ORIG; }); light_up(); if (pages[page]) pages[page](); previews(); $$("[data-wide]").forEach(wide); watchFrames(document); onScroll(); }
+  function render() { phCount = 0; root.classList.remove("menu"); document.body.style.overflow = ""; translate(); buildShell(); $$(".orig-logo").forEach(function (e) { e.innerHTML = ORIG; }); light_up(); if (pages[page]) pages[page](); previews(); $$("[data-wide]").forEach(wide); if (deck.say) deck.say(); watchFrames(document); onScroll(); }
   var sh = document.createElement("div"); sh.className = "shutter"; sh.setAttribute("aria-hidden", "true"); sh.innerHTML = "<i></i><i></i><b></b>"; document.body.appendChild(sh);
   store.set("nd-lang", lang);
-  render(); startReel(); lamp($(".hero"), $("#reel")); lamp($(".orig"), $(".orig-bg")); if (page === "brand") brand();
+  render(); startReel(); lamp($(".hero"), $("#reel")); origWall(); if (page === "brand") brand();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { $$("[data-wide]").forEach(function (h) { h.textContent = h.getAttribute("aria-label") || h.textContent; wide(h); }); });
   addEventListener("resize", function () { clearTimeout(wide.t); wide.t = setTimeout(function () { $$("[data-wide]").forEach(function (h) { h.textContent = h.getAttribute("aria-label"); wide(h); }); }, 200); });
   if (location.hash.length > 1 && page !== "work" && page !== "project") { var target = $(location.hash); if (target) setTimeout(function () { target.scrollIntoView({ behavior: "auto" }); }, 0); }

@@ -45,6 +45,8 @@ const CLIENTS = [
    vimeo : ID yazarsan site kendi dosyası yerine Vimeo'yu oynatır (tam kalite için önerilir)
    files : siteyle gelen web sürümleri (assets/originals/)
    cuts  : film şeridi. at: saniye, img: o anın karesi
+   ratio : film 16:9 değilse en-boy oranı, örneğin 4/3
+   wall  : ana sayfadaki Originals duvarında dönecek kareler
 ------------------------------------------------------------------- */
 const ORIGINALS = [
   { slug: "anime-1", title: "", type: { tr: "Anime", en: "Anime" }, length: { tr: "45 saniye", en: "45 seconds" }, vimeo: "",
@@ -58,7 +60,21 @@ const ORIGINALS = [
       { at: 2, img: "anime-1-01.jpg" }, { at: 5.2, img: "anime-1-02.jpg" }, { at: 6, img: "anime-1-03.jpg" }, { at: 12, img: "anime-1-04.jpg" },
       { at: 14.2, img: "anime-1-05.jpg" }, { at: 18.8, img: "anime-1-06.jpg" }, { at: 23, img: "anime-1-07.jpg" }, { at: 26, img: "anime-1-08.jpg" },
       { at: 30, img: "anime-1-09.jpg" }, { at: 31.6, img: "anime-1-10.jpg" }, { at: 34, img: "anime-1-11.jpg" }, { at: 35, img: "anime-1-12.jpg" }
-    ] }
+    ],
+    wall: ["anime-1.jpg", "anime-1-06.jpg", "anime-1-05.jpg"] },
+  { slug: "hangar", title: "Hangar", type: { tr: "Fashion", en: "Fashion" }, length: { tr: "44 saniye", en: "44 seconds" }, vimeo: "", ratio: 4 / 3,
+    poster: "hangar.jpg",
+    files: [
+      { src: "hangar.av1.mp4", type: 'video/mp4; codecs="av01.0.05M.10, mp4a.40.2"' },
+      { src: "hangar.hevc.mp4", type: 'video/mp4; codecs="hvc1.1.6.L93.B0, mp4a.40.2"' },
+      { src: "hangar.h264.mp4", type: "video/mp4" }
+    ],
+    cuts: [
+      { at: 0.6, img: "hangar-01.jpg" }, { at: 4, img: "hangar-02.jpg" }, { at: 8, img: "hangar-03.jpg" }, { at: 10.5, img: "hangar-04.jpg" },
+      { at: 11, img: "hangar-05.jpg" }, { at: 11.4, img: "hangar-06.jpg" }, { at: 13.6, img: "hangar-07.jpg" }, { at: 20, img: "hangar-08.jpg" },
+      { at: 25.6, img: "hangar-09.jpg" }, { at: 26.2, img: "hangar-10.jpg" }, { at: 27, img: "hangar-11.jpg" }, { at: 27.9, img: "hangar-12.jpg" }
+    ],
+    wall: ["hangar-09.jpg", "hangar-11.jpg", "hangar-04.jpg"] }
 ];
 /* Originals'ın türleri. İlk işi eklenen tür "yakında" yazısından kurtulur. */
 const ORIGINAL_TYPES = [
